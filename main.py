@@ -20,6 +20,7 @@ class Ride(ABC):
     def complete_ride(self):
         pass
 
+
 class PassengerAccount:
 
     def __init__(self, name):
@@ -36,13 +37,20 @@ class PassengerAccount:
         print(f"Current balance: Php {self.__wallet_balance:.2f}")
 
     def pay_for_ride(self, fare_amount):
+        if fare_amount < 0:
+            raise ValueError("Fare cannot be negative!")
+
         if self.__wallet_balance < fare_amount:
-            raise ValueError("Insufficient funds! Please top up.")
+            raise ValueError( "Insufficient funds! Please top up.")
 
         self.__wallet_balance -= fare_amount
 
         print(f"Payment successful: Php {fare_amount:.2f}")
-        print(f"Remaining balance: Php {self.__wallet_balance:.2f}")
+        print( f"Remaining balance: Php {self.__wallet_balance:.2f}" )
+
+    def get_wallet_balance(self):
+        return self.__wallet_balance
+
 
 class DriverAccount:
     def __init__(self, name, vehicle_plate):
